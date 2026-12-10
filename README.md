@@ -108,9 +108,11 @@ hand ranking and equity, roulette and craps math that is tested but not on the m
 
 ## Player's guide
 
-[`docs/guide-es.html`](docs/guide-es.html) is a one-page guide in Spanish for the person at the
-table: where everything is on a blackjack table, what to do for each verdict, a full example
-hand, what the dealer says, and the prize plan. Open it in a browser.
+[`docs/guide.html`](docs/guide.html) is an illustrated one-page guide for the person at the
+table: the device and its three taps, a top view of a blackjack table, what to do at the table
+and on the Tough for each verdict, a full example hand, what the dealer says, the prize plan
+with a bet calculator, and the full strategy chart. Download it and open it in a browser, or
+on a phone. The same guide in Spanish: [`docs/guide-es.html`](docs/guide-es.html).
 
 ## Limitations
 
