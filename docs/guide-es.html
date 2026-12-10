@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casino Coach Playbook</title>
+<meta name="claude:search" content="Una guía de una página, en español, para usar un coach de blackjack de bolsillo en una pantalla táctil pequeña: cómo meter una mano en tres toques, qué hacer en la mesa con cada respuesta de color (pedir, plantarse, doblar, separar), una mano de ejemplo completa, lo que dice el dealer, y un plan para una noche de casino con dinero de juguete. Parece una tarjeta de estrategia sobre paño verde, con el aparato dibujado, un dibujo de la mesa vista desde arriba, una tabla de estrategia básica a color y una calculadora de apuestas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a playbook read over dinner, plain and very explicit, in Spanish
+   IDEA the printed basic-strategy card a casino gift shop sells, on table felt
+   PICTURE the Tough drawn large showing a live HIT verdict; the colour chart below
+   COLOUR felt green ground, card white, chip gold; verdict colours match the device
+   TYPE Playfair Display (card faces) + Inter
+   LAYOUT title across the felt, device left and the three taps right; stacks on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1310);--ink:light-dark(#141816,#e9efe9);--mut:light-dark(#56625b,#9fb0a5);--felt:#0e5a3a;--felt2:#0a4730;--gold:#e5b53d;--card:light-dark(#f4f7f4,#14211b);--rule:light-dark(#d9e2dc,#24362d);--hit:#1f9d55;--stand:#d23c3c;--dbl:#f2c230;--split:#2f6fd6;--bj:#f08a24;--bust:#7b8580}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,54px);font-weight:900}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:14px}
+h3{font-size:19px;margin:0}
+p{margin:0 0 12px}
+.hero{background:radial-gradient(120% 90% at 30% 20%,#147049,var(--felt) 55%,var(--felt2));color:#f3f7f2}
+.hero .lede{font-size:18px;max-width:62ch;color:#d5e6db;margin-top:12px}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:26px}
+.dev{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
+.taps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.taps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px}
+.taps b{display:block;font-size:17px;color:#fff}
+.taps span{color:#cfe2d6;font-size:16px}
+.chip{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:900 22px "Playfair Display",serif;color:#1c1606;background:radial-gradient(circle,var(--gold) 52%,#fff 53% 60%,var(--gold) 61%);box-shadow:inset 0 0 0 3px #b98a17}
+.after{margin-top:14px;color:#d5e6db;font-size:16px}
+.k{display:inline-block;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.25);color:#fff;padding:0 7px;border-radius:6px;font-weight:700;font-size:15px;white-space:nowrap}
+.kk{display:inline-block;background:var(--card);border:1px solid var(--rule);padding:0 7px;border-radius:6px;font-weight:800;font-size:15px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vc{border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--bg)}
+.vc header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:12px 16px;color:#fff}
+.vc header b{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.vc header span{font-size:16px;font-weight:600}
+.vc .ink{color:#241c02}
+.vc .in{padding:12px 16px 14px}
+.vc h4{margin:6px 0 4px;font-size:14px;color:var(--mut);font-weight:700}
+.vc ol{margin:0 0 6px;padding-left:22px}
+.vc li{margin-bottom:5px}
+.vc .say{font-size:15px;color:var(--mut)}
+.walk{list-style:none;margin:0;padding:0;display:grid;gap:0;border-left:4px solid var(--felt);margin-left:10px}
+.walk li{position:relative;padding:8px 0 12px 22px}
+.walk li::before{content:"";position:absolute;left:-12px;top:14px;width:20px;height:20px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 3px #b98a17}
+.walk b{display:block}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+.note{color:var(--mut);font-size:15px}
+.btns{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.btns li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:baseline}
+.key{font-weight:800;font-size:14px;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:5px 8px;text-align:center;white-space:nowrap}
+.rules{margin:0;padding-left:22px}
+.rules li{margin-bottom:8px}
+.plan{background:var(--card);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.night{display:grid;grid-template-columns:3fr 1fr;border-radius:12px;overflow:hidden;margin:8px 0 18px;font-weight:700;font-size:16px}
+.night div{padding:14px 16px}
+.night .a{background:var(--felt);color:#eaf4ee}
+.night .b{background:var(--gold);color:#271c02}
+.night small{display:block;font-weight:400;font-size:15px;opacity:.92}
+.calc{display:grid;gap:12px;background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.calc label{font-size:15px;font-weight:600;color:var(--mut);display:block;margin-bottom:4px}
+.calc input{font:600 18px Inter,sans-serif;width:100%;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink)}
+.calc input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.ins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.res div{border-radius:10px;padding:10px;background:var(--card);text-align:center}
+.res div.hot{background:var(--felt);color:#fff}
+.res b{display:block;font-size:clamp(18px,2.6vw,22px);white-space:nowrap}
+.res span{font-size:14px}
+.chart-wrap{overflow-x:auto}
+.chart{border-collapse:separate;border-spacing:3px;width:auto;min-width:100%}
+.chart th,.chart td{border:0;padding:0;text-align:center;font-size:13px}
+.chart th{color:var(--mut);padding:4px 0}
+.chart th.r{text-align:right;padding-right:8px;white-space:nowrap;color:var(--ink);font-weight:700}
+.chart td{width:34px;height:30px;border-radius:5px;font-weight:800;color:#fff}
+.c-H{background:var(--hit)}
+.c-S{background:var(--stand)}
+.c-D,.c-X{background:var(--dbl);color:#2a2104!important}
+.c-P{background:var(--split)}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.charts h3{font-size:17px;margin:0 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0 18px;font-size:15px}
+.legend i{display:inline-block;width:24px;height:18px;border-radius:4px;vertical-align:-4px;margin-right:6px;font-style:normal;font-weight:800;font-size:12px;text-align:center;line-height:18px;color:#fff}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li::before{content:"✓";color:var(--hit);font-weight:800;margin-right:8px}
+footer{border-top:1px solid var(--rule);color:var(--mut);font-size:15px}
+@media(max-width:1000px){.charts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.top,.grid2,.vgrid{grid-template-columns:minmax(0,1fr)}.charts{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:repeat(2,minmax(0,1fr))}.night{grid-template-columns:2fr 1fr}}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}th,td{padding:7px 6px}.btns li{grid-template-columns:100px minmax(0,1fr)}.ins{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.blink{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.55}}}
+.zgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:8px}
+.zfig{margin:0}
+.zfig svg{width:100%;height:auto;display:block}
+.legend-n{margin:10px 0 0;padding-left:22px;font-size:15px}
+.legend-n li{margin-bottom:4px}
+.zh{font-size:20px;margin:0 0 10px}
+.zsteps{margin:0;padding-left:24px}
+.zsteps li{margin-bottom:10px}
+@media(max-width:760px){.zgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Casino Coach: cómo usarlo en la mesa</h1>
+    <p class="lede">La Tough no ve la mesa. Tú le dices tus dos cartas y la carta del dealer, y ella te dice qué hacer. Abajo está, paso a paso, qué hacer con las manos y con las fichas según lo que salga en la pantalla.</p>
+    <div class="top">
+      <svg class="dev" viewBox="0 0 400 330" role="img" aria-label="La M5Stack Tough mostrando HIT en verde">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f44"/><stop offset="1" stop-color="#1e2124"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <ellipse cx="200" cy="318" rx="170" ry="10" fill="#000" opacity=".28"/>
+        <rect x="14" y="8" width="372" height="300" rx="30" fill="url(#body)"/>
+        <rect x="20" y="12" width="360" height="10" rx="5" fill="#fff" opacity=".08"/>
+        <g fill="#15181a" stroke="#4b5156" stroke-width="2"><circle cx="38" cy="32" r="7"/><circle cx="362" cy="32" r="7"/><circle cx="38" cy="284" r="7"/><circle cx="362" cy="284" r="7"/></g>
+        <rect x="52" y="38" width="296" height="232" rx="8" fill="#050607"/>
+        <g transform="translate(60 46)">
+          <rect width="280" height="210" fill="#1f9d55"/>
+          <rect width="280" height="26" fill="#0f2b1d"/>
+          <rect x="4" y="4" width="62" height="18" rx="4" fill="#24493a"/>
+          <text x="35" y="17" fill="#e8f2ec" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle">&lt; HOME</text>
+          <text x="140" y="17" fill="#e8f2ec" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">BLACKJACK</text>
+          <text x="224" y="17" fill="#e8f2ec" font-family="Inter,sans-serif" font-size="10" font-weight="700">UNDO</text>
+          <text class="blink" x="140" y="86" fill="#fff" font-family="Inter,sans-serif" font-size="54" font-weight="800" text-anchor="middle">HIT</text>
+          <text x="140" y="108" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">TAP THE TABLE</text>
+          <text x="140" y="130" fill="#fff" font-family="Inter,sans-serif" font-size="12" font-weight="700" text-anchor="middle">16 vs 10: hit</text>
+          <text x="140" y="148" fill="#eafff2" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">Hand: 10 6 = 16    Dealer: 10</text>
+          <rect x="6" y="160" width="130" height="42" rx="8" fill="#fff" opacity=".92"/>
+          <rect x="144" y="160" width="130" height="42" rx="8" fill="#fff" opacity=".92"/>
+          <text x="71" y="186" fill="#123" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">+ CARD</text>
+          <text x="209" y="186" fill="#123" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">NEW HAND</text>
+          <rect width="280" height="210" fill="url(#glass)"/>
+        </g>
+        <text x="200" y="292" fill="#8a9198" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle">M5STACK TOUGH · CASINO COACH</text>
+      </svg>
+      <div>
+        <ol class="taps">
+          <li><div class="chip">1</div><div><b>YOUR CARD 1 = tu primera carta</b><span>Tócala en el teclado. Si es J, Q o K, toca la tecla <b>10</b>.</span></div></li>
+          <li><div class="chip">2</div><div><b>YOUR CARD 2 = tu segunda carta</b><span>Toca tu segunda carta.</span></div></li>
+          <li><div class="chip">3</div><div><b>DEALER UP CARD = la carta del dealer</b><span>Toca la carta del dealer que está boca arriba. Las teclas se ponen azules para que sepas que es la del dealer.</span></div></li>
+        </ol>
+        <p class="after">Al tercer toque la pantalla se pinta de un color con una palabra grande. Esa palabra es lo que tienes que hacer. Si te equivocas de tecla, toca <span class="k">UNDO</span> arriba a la derecha.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="desde-cero">
+  <div class="wrap">
+    <h2>Desde cero: dónde estás parado</h2>
+    <p>Es un juego con <b>dinero de mentira</b>. No pierdes nada real. Al llegar te dan una cantidad fija en <b>billetes de juguete</b>; en esta guía usamos <b>$1,000</b> de ejemplo. Si te dan otra cantidad, ajústala en CHIPS con los botones de + y −.</p>
+    <div class="zgrid">
+      <figure class="zfig">
+        <svg viewBox="0 0 600 380" role="img" aria-label="Mesa de blackjack vista desde arriba">
+          <defs>
+            <radialGradient id="felt" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#16774c"/><stop offset="1" stop-color="#0b4b31"/></radialGradient>
+            <pattern id="back" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#a3262b"/><path d="M0 8L8 0" stroke="#e7b9bb" stroke-width="1.2"/></pattern>
+          </defs>
+          <path d="M40 40 H560 A260 300 0 0 1 40 40 Z" fill="#5a3a22"/>
+          <path d="M56 46 H544 A244 284 0 0 1 56 46 Z" fill="url(#felt)"/>
+          <path d="M120 150 A190 150 0 0 0 480 150" fill="none" stroke="#e5b53d" stroke-width="2" opacity=".55"/>
+          <text x="300" y="196" fill="#e5b53d" opacity=".7" font-family="Playfair Display,serif" font-size="15" font-weight="700" text-anchor="middle">BLACKJACK PAYS 3 TO 2</text>
+          <rect x="228" y="50" width="144" height="26" rx="4" fill="#2b1c10"/>
+          <g fill="#e5b53d"><rect x="236" y="55" width="10" height="16" rx="2"/><rect x="250" y="55" width="10" height="16" rx="2"/></g>
+          <g fill="#d23c3c"><rect x="266" y="55" width="10" height="16" rx="2"/><rect x="280" y="55" width="10" height="16" rx="2"/></g>
+          <g fill="#2f6fd6"><rect x="296" y="55" width="10" height="16" rx="2"/><rect x="310" y="55" width="10" height="16" rx="2"/></g>
+          <g fill="#f4f4f4"><rect x="326" y="55" width="10" height="16" rx="2"/><rect x="340" y="55" width="10" height="16" rx="2"/><rect x="354" y="55" width="10" height="16" rx="2"/></g>
+          <rect x="258" y="88" width="38" height="54" rx="5" fill="#fff" stroke="#c9c9c9"/>
+          <text x="277" y="122" fill="#14161a" font-family="Inter,sans-serif" font-size="20" font-weight="800" text-anchor="middle">10</text>
+          <rect x="304" y="88" width="38" height="54" rx="5" fill="url(#back)" stroke="#fff" stroke-width="2"/>
+          <g id="seats">
+            <circle cx="112" cy="119" r="19" fill="none" stroke="#e8f2ec" stroke-width="2" opacity=".7"/>
+            <circle cx="185" cy="228" r="19" fill="none" stroke="#e8f2ec" stroke-width="2" opacity=".7"/>
+            <circle cx="300" cy="270" r="19" fill="none" stroke="#e8f2ec" stroke-width="2" opacity=".7"/>
+            <circle cx="415" cy="228" r="21" fill="none" stroke="#e5b53d" stroke-width="3"/>
+            <circle cx="488" cy="119" r="19" fill="none" stroke="#e8f2ec" stroke-width="2" opacity=".7"/>
+          </g>
+          <ellipse cx="415" cy="232" rx="13" ry="5" fill="#9b6a12"/><ellipse cx="415" cy="228" rx="13" ry="5" fill="#d23c3c"/><ellipse cx="415" cy="224" rx="13" ry="5" fill="#e5b53d"/>
+          <rect x="372" y="150" width="34" height="48" rx="4" fill="#fff" stroke="#c9c9c9" transform="rotate(-18 389 174)"/>
+          <text x="389" y="181" fill="#14161a" font-family="Inter,sans-serif" font-size="17" font-weight="800" text-anchor="middle" transform="rotate(-18 389 174)">10</text>
+          <rect x="398" y="146" width="34" height="48" rx="4" fill="#fff" stroke="#c9c9c9" transform="rotate(-18 415 170)"/>
+          <text x="415" y="177" fill="#14161a" font-family="Inter,sans-serif" font-size="17" font-weight="800" text-anchor="middle" transform="rotate(-18 415 170)">6</text>
+          <circle cx="470" cy="318" r="26" fill="#e5b53d"/>
+          <text x="470" y="324" fill="#241c02" font-family="Inter,sans-serif" font-size="15" font-weight="800" text-anchor="middle">TÚ</text>
+          <g font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">
+            <circle cx="216" cy="115" r="12" fill="#fff"/><text x="216" y="120" fill="#0e5a3a">1</text>
+            <circle cx="384" cy="115" r="12" fill="#fff"/><text x="384" y="120" fill="#0e5a3a">2</text>
+            <circle cx="300" cy="22" r="12" fill="#fff"/><text x="300" y="27" fill="#0e5a3a">3</text>
+            <circle cx="452" cy="170" r="12" fill="#fff"/><text x="452" y="175" fill="#0e5a3a">4</text>
+            <circle cx="448" cy="236" r="12" fill="#fff"/><text x="448" y="241" fill="#0e5a3a">5</text>
+          </g>
+        </svg>
+        <figcaption>
+          <ol class="legend-n">
+            <li><b>Carta visible del dealer.</b> Esta es la que tocas como DEALER UP CARD.</li>
+            <li><b>Carta escondida del dealer.</b> La voltea al final.</li>
+            <li><b>El dealer.</b> Está de pie del lado recto de la mesa, con la charola de fichas.</li>
+            <li><b>Tus dos cartas.</b> Te las dan boca arriba. No las toques.</li>
+            <li><b>Tu círculo de apuesta.</b> Ahí pones tus fichas antes de cada mano.</li>
+          </ol>
+        </figcaption>
+      </figure>
+      <div>
+        <h3 class="zh">Lo que vas a hacer, en orden</h3>
+        <ol class="zsteps">
+          <li><b>Llegas a una mesa de blackjack y te sientas</b> en cualquier silla libre. Tú estás del lado curvo de la mesa y el dealer está enfrente, del lado recto.</li>
+          <li><b>Cambias billetes por fichas.</b> Pon tus billetes de juguete sobre la mesa, no en la mano del dealer, y di "change, please". Te devuelve fichas de colores por el mismo valor. Puedes cambiar solo una parte, por ejemplo $500, y guardar el resto.</li>
+          <li><b>Apuestas.</b> Antes de que repartan, pon fichas en el círculo frente a ti. Casi toda la noche, la apuesta más chica que permita la mesa; suele haber un letrero con el mínimo.</li>
+          <li><b>Reparten.</b> A ti te tocan 2 cartas boca arriba. El dealer se queda con 2 cartas: una boca arriba y otra boca abajo.</li>
+          <li><b>Tocas la Tough</b>: tu carta 1, tu carta 2 y la carta visible del dealer.</li>
+          <li><b>El dealer va jugador por jugador.</b> Cuando llega a ti, te mira. Haz lo que diga la Tough con la seña de la sección de abajo.</li>
+          <li><b>El dealer juega al final</b>: voltea su carta escondida y pide cartas hasta tener 17 o más. Luego paga a los que le ganaron y cobra a los que perdieron.</li>
+          <li><b>Otra mano</b>: toca NEW HAND en la Tough y vuelve al paso 3.</li>
+          <li><b>Al final de la noche</b>, muchas veces se cambian las fichas por boletos, por ejemplo uno por cada $100 ganados, y los que más ganaron se llevan los premios. Pregunta la regla de tu evento al llegar.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Si te sale esto, haz esto</h2>
+    <p class="note">Las señas con la mano son lo que el dealer espera. También puedes decir la palabra en voz alta, pero en la mesa casi siempre se usa la seña.</p>
+    <div class="vgrid">
+      <article class="vc">
+        <header style="background:var(--hit)"><b>HIT</b><span>verde · pedir otra carta</span></header>
+        <div class="in">
+          <h4>En la mesa</h4>
+          <ol>
+            <li>Con un dedo, da dos toquecitos en la mesa, justo detrás de tus cartas.</li>
+            <li>El dealer te pone una carta más.</li>
+          </ol>
+          <h4>En la Tough</h4>
+          <ol>
+            <li>Toca <span class="kk">+ CARD</span>.</li>
+            <li>Toca la carta nueva que te dieron.</li>
+            <li>Sale una respuesta nueva: haz lo que diga. Puede salir HIT otra vez; repite hasta que salga STAND o BUST.</li>
+          </ol>
+          <p class="say">Si lo dices en voz alta: "hit".</p>
+        </div>
+      </article>
+      <article class="vc">
+        <header style="background:var(--stand)"><b>STAND</b><span>rojo · me quedo así</span></header>
+        <div class="in">
+          <h4>En la mesa</h4>
+          <ol>
+            <li>Pasa la mano abierta, con la palma hacia abajo, de lado a lado por encima de tus cartas, sin tocarlas.</li>
+            <li>Ya no te dan más cartas. El dealer pasa al siguiente jugador.</li>
+            <li>Al final el dealer voltea su carta y juega. Si tienes más que él, o él se pasa de 21, te paga lo mismo que apostaste. Si él tiene más, se lleva tus fichas. Si empatan, no pasa nada.</li>
+          </ol>
+          <h4>En la Tough</h4>
+          <ol><li>Cuando el dealer pague o cobre, toca <span class="kk">NEW HAND</span> para la siguiente mano.</li></ol>
+          <p class="say">Si lo dices en voz alta: "stand" o "I'm good".</p>
+        </div>
+      </article>
+      <article class="vc">
+        <header style="background:var(--dbl)" class="ink"><b>DOUBLE</b><span>amarillo · doblar la apuesta</span></header>
+        <div class="in">
+          <h4>En la mesa</h4>
+          <ol>
+            <li>Toma fichas por la misma cantidad que ya apostaste (si apostaste $50, otros $50).</li>
+            <li>Ponlas al lado de tu apuesta, no encima. Di "double".</li>
+            <li>El dealer te da <b>una sola carta</b>, a veces atravesada. Ya no puedes pedir más.</li>
+          </ol>
+          <h4>En la Tough</h4>
+          <ol>
+            <li>Toca <span class="kk">+ CARD</span> y luego la carta que te dieron.</li>
+            <li>Sale <b>TOTAL</b> con tu número. Ya no tienes nada que hacer: espera al dealer.</li>
+            <li>Toca <span class="kk">NEW HAND</span> cuando pague o cobre.</li>
+          </ol>
+          <p class="say">Siempre dobla cuando salga DOUBLE: con tus fichas siempre te alcanza, y es cuando más te conviene apostar.</p>
+        </div>
+      </article>
+      <article class="vc">
+        <header style="background:var(--split)"><b>SPLIT</b><span>azul · separar en dos manos</span></header>
+        <div class="in">
+          <p>Solo sale cuando tus dos cartas son iguales (dos 8, dos ases…).</p>
+          <h4>En la mesa</h4>
+          <ol>
+            <li>Pon otra apuesta igual al lado de la primera. Di "split".</li>
+            <li>El dealer separa tus cartas: ahora tienes dos manos, cada una con su apuesta.</li>
+            <li>Te da una carta a la primera mano y juegas esa mano primero.</li>
+          </ol>
+          <h4>En la Tough</h4>
+          <ol>
+            <li>Toca <span class="kk">HAND 1 &gt;</span>, luego la segunda carta que cayó en la mano 1. Haz lo que diga (HIT, STAND…).</li>
+            <li>Cuando acabes la mano 1, toca <span class="kk">HAND 2 &gt;</span> y la carta de la mano 2. Juégala igual.</li>
+            <li>Al final, <span class="kk">NEW HAND</span>.</li>
+          </ol>
+          <p class="say">Si separas ases, el dealer da solo una carta a cada as y se acaba. Es normal.</p>
+        </div>
+      </article>
+      <article class="vc">
+        <header style="background:var(--bj)" class="ink"><b>BLACKJACK!</b><span>naranja · ganaste de una</span></header>
+        <div class="in">
+          <ol>
+            <li>Un as más un 10, J, Q o K en tus dos primeras cartas.</li>
+            <li>No haces nada: el dealer te paga 3 a 2 (si apostaste $100, te da $150).</li>
+            <li>Si el dealer tiene un as visible y te pregunta "even money?", di <b>"no"</b>.</li>
+            <li>En la Tough: <span class="kk">NEW HAND</span>.</li>
+          </ol>
+        </div>
+      </article>
+      <article class="vc">
+        <header style="background:var(--bust)"><b>BUST</b><span>gris · te pasaste de 21</span></header>
+        <div class="in">
+          <ol>
+            <li>Perdiste esa mano. El dealer se lleva tus fichas en ese momento, aunque después él también se pase.</li>
+            <li>No haces nada en la mesa.</li>
+            <li>En la Tough: <span class="kk">NEW HAND</span>.</li>
+          </ol>
+        </div>
+      </article>
+    </div>
+    <p style="margin-top:16px"><b>Seguro ("insurance"):</b> cuando el dealer tiene un as boca arriba, pregunta "insurance?" a toda la mesa. Tú siempre di <b>"no"</b> o niega con la mano. La Tough te lo recuerda con "Insurance: NEVER".</p>
+  </div>
+</section>
+
+<section class="band plan">
+  <div class="wrap grid2">
+    <div>
+      <h2>Una mano completa, de ejemplo</h2>
+      <ol class="walk">
+        <li><b>Apuestas.</b> Antes de que repartan, pones tus fichas ($25) en el círculo frente a tu lugar.</li>
+        <li><b>Reparten.</b> Te tocan un 10 y un 6. El dealer muestra un 10.</li>
+        <li><b>Tough:</b> tocas <span class="kk">10</span>, <span class="kk">6</span>, <span class="kk">10</span>. Sale <b style="display:inline;color:var(--hit)">HIT</b> verde.</li>
+        <li><b>Mesa:</b> das dos toquecitos detrás de tus cartas. Te dan un 3: ahora tienes 19.</li>
+        <li><b>Tough:</b> <span class="kk">+ CARD</span>, tocas <span class="kk">3</span>. Sale <b style="display:inline;color:var(--stand)">STAND</b> rojo.</li>
+        <li><b>Mesa:</b> pasas la mano plana sobre tus cartas.</li>
+        <li><b>El dealer juega:</b> voltea un 8, tiene 18. Tú tienes 19: te pagan $25.</li>
+        <li><b>Tough:</b> <span class="kk">NEW HAND</span>. Y otra vez desde el principio.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Lo que dice el dealer</h2>
+      <table>
+        <thead><tr><th>Si dice</th><th>Significa</th><th>Tú</th></tr></thead>
+        <tbody>
+          <tr><td>"Place your bets"</td><td>Apuesten</td><td>Pones tus fichas en el círculo</td></tr>
+          <tr><td>"Hit or stand?"</td><td>¿Pides o te quedas?</td><td>Lo que diga la Tough</td></tr>
+          <tr><td>"Insurance?"</td><td>¿Quieres seguro?</td><td>"No"</td></tr>
+          <tr><td>"Even money?"</td><td>¿Cobras ya 1 a 1?</td><td>"No"</td></tr>
+          <tr><td>"Push"</td><td>Empate</td><td>Te quedas con tu apuesta</td></tr>
+          <tr><td>"Bust"</td><td>Te pasaste (o él se pasó)</td><td>Pierdes (o ganas si fue él)</td></tr>
+          <tr><td>"Dealer has 17"</td><td>El dealer tiene 17</td><td>Gana el que tenga más</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid2">
+    <div>
+      <h2>Las reglas en un minuto</h2>
+      <ul class="rules">
+        <li>Juegas solo contra el dealer, no contra los demás jugadores.</li>
+        <li>Las cartas del 2 al 10 valen su número. J, Q y K valen 10. El as vale 1 u 11, lo que te convenga.</li>
+        <li>Gana quien se acerque más a 21 sin pasarse. Si ganas, te pagan lo mismo que apostaste.</li>
+        <li>El dealer no decide: pide carta hasta tener 17 o más.</li>
+        <li>"Soft" significa que tienes un as contando como 11 (as + 6 es "soft 17"). La Tough lo calcula sola.</li>
+        <li>Normalmente las cartas se reparten boca arriba: no las toques, solo haz las señas.</li>
+        <li>Si tienes duda, pregúntale al dealer. En una noche de casino les gusta explicar.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Los demás botones</h2>
+      <ul class="btns">
+        <li><span class="key">UNDO</span><span>Arriba a la derecha. Borra el último toque.</span></li>
+        <li><span class="key">&lt; HOME</span><span>Arriba a la izquierda. Te lleva al menú: BLACKJACK, CHIPS y PRIZE PLAN.</span></li>
+        <li><span class="key">CHIPS</span><span>Tu dinero. Toca +25, +100 o +500 cuando ganes, y −25, −100 o −500 cuando pierdas. Te muestra cuánto llevas ganado (Net) y tus boletos (Tickets). RESET y luego CONFIRM lo regresa a la cantidad inicial.</span></li>
+        <li><span class="key">PRIZE PLAN</span><span>CALCULATE te dice cuánto apostar por mano para llegar a tu meta. TIPS repite el plan de abajo.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band plan">
+  <div class="wrap grid2">
+    <div>
+      <h2>El plan para quedar en el top 3</h2>
+      <p>En una noche típica todos empiezan con la misma cantidad (aquí, <b>$1,000</b>), no te dan más si te quedas sin nada, y solo los 3 que más ganaron se llevan premio. Si las reglas de tu evento son otras, ajusta los números.</p>
+      <p>Aunque juegues perfecto, la casa gana un poquito a la larga (como medio por ciento). Jugar con cuidado toda la noche te mantiene en el juego, pero no te pone en el top 3. El salto viene de unas pocas apuestas grandes al final.</p>
+      <div class="night">
+        <div class="a">Casi toda la noche<small>Apuesta el mínimo, sigue a la Tough y aprende cómo funciona la mesa.</small></div>
+        <div class="b">Últimos 20–30 min<small>Apuesta fuerte.</small></div>
+      </div>
+      <ol class="rules">
+        <li>Pregunta o fíjate cuánto tienen los que van ganando. Pon tu meta un poco arriba de ellos.</li>
+        <li>Calcula la apuesta para que con 2 o 3 manos ganadas llegues a la meta (aquí al lado, o en PRIZE PLAN en la Tough).</li>
+        <li>Cada vez que salga DOUBLE o SPLIT, hazlo: es meter más dinero cuando tienes ventaja.</li>
+        <li>Si ya llegaste a la meta, regresa al mínimo y cuida lo que ganaste.</li>
+      </ol>
+    </div>
+    <div>
+      <form class="calc" id="calc" autocomplete="off">
+        <div class="ins">
+          <div><label for="stack">Lo que tienes ($)</label><input id="stack" type="number" inputmode="numeric" min="0" step="25" value="1000"></div>
+          <div><label for="goal">Tu meta ($)</label><input id="goal" type="number" inputmode="numeric" min="0" step="100" value="2000"></div>
+        </div>
+        <div id="need"></div>
+        <div class="res" id="res"></div>
+        <p class="note" style="margin:0">Cuánto apostar en cada mano si ganas esa cantidad de manos seguidas, redondeado a fichas de $25. Es la misma cuenta que hace PRIZE PLAN en la Tough.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>La tabla que lleva la Tough</h2>
+    <p class="note">Es la estrategia básica: busca tu mano a la izquierda y la carta del dealer arriba; el color es lo que haces. Sirve de respaldo si se acaba la batería. Para 4 a 8 barajas, el dealer pide con soft 17, se puede doblar después de separar.</p>
+    <div class="legend">
+      <span><i class="c-H">H</i>Pedir (hit)</span><span><i class="c-S">S</i>Quedarte (stand)</span><span><i class="c-D" style="color:#2a2104">D</i>Doblar; si ya no se puede, pedir</span><span><i class="c-X" style="color:#2a2104">Ds</i>Doblar; si ya no se puede, quedarte</span><span><i class="c-P">P</i>Separar (split)</span>
+    </div>
+    <div class="charts" id="charts"></div>
+  </div>
+</section>
+
+<section class="band plan">
+  <div class="wrap grid2">
+    <div>
+      <h2>Antes de entrar</h2>
+      <ul class="check">
+        <li>Power bank en la bolsa: la batería de la Tough es chica.</li>
+        <li>En CHIPS dice tu cantidad inicial.</li>
+        <li>Prueba una mano de práctica para ver que la pantalla se lee bien con la luz del salón.</li>
+        <li>Esta página abierta en el teléfono por si acaso.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Mañana</h2>
+      <p>Conecta la Tough a la T470 y le regreso el cycle counter desde el respaldo completo que hicimos hoy.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Casino Coach, por Jose Cedeno. Firmware para la M5Stack Tough. Solo dinero de juguete: el coach evita errores, pero no le gana a la ventaja de la casa.</div></footer>
+
+<script>
+{
+const CH = {"kHard": ["HHHHHHHHHH", "HHHHHHHHHH", "HHHHHHHHHH", "HHHHHHHHHH", "HHHHHHHHHH", "HDDDDHHHHH", "DDDDDDDDHH", "DDDDDDDDDD", "HHSSSHHHHH", "SSSSSHHHHH", "SSSSSHHHHH", "SSSSSHHHHH", "SSSSSHHHHH", "SSSSSSSSSS", "SSSSSSSSSS", "SSSSSSSSSS", "SSSSSSSSSS", "SSSSSSSSSS"], "kSoft": ["HHHHHHHHHH", "HHHDDHHHHH", "HHHDDHHHHH", "HHDDDHHHHH", "HHDDDHHHHH", "HDDDDHHHHH", "XXXXXSSHHH", "SSSSXSSSSS", "SSSSSSSSSS", "SSSSSSSSSS"], "kPair": ["PPPPPPPPPP", "PPPPPPHHHH", "PPPPPPHHHH", "HHHPPHHHHH", "DDDDDDDDHH", "PPPPPHHHHH", "PPPPPPHHHH", "PPPPPPPPPP", "PPPPPSPPSS", "SSSSSSSSSS"]};
+const UP = ['2','3','4','5','6','7','8','9','10','A'];
+const SHOW = {D:'D',X:'Ds',H:'H',S:'S',P:'P'};
+const row = (lab, s) => '<tr><th class="r">' + lab + '</th>' + [...s].map(c => '<td class="c-' + c + '">' + SHOW[c] + '</td>').join('') + '</tr>';
+const head = '<tr><th></th>' + UP.map(u => '<th>' + u + '</th>').join('') + '</tr>';
+const hard = [];
+for (let t = 8; t <= 17; t++) hard.push(row(t === 8 ? '5–8' : t === 17 ? '17+' : String(t), CH.kHard[t - 4]));
+const soft = [];
+for (let t = 13; t <= 20; t++) soft.push(row('A,' + (t - 11), CH.kSoft[t - 12]));
+const pr = ['A','2','3','4','5','6','7','8','9','10'];
+const pairs = pr.map((r, i) => row(r + ',' + r, CH.kPair[i]));
+const block = (t, rows) => '<div><h3>' + t + '</h3><div class="chart-wrap"><table class="chart"><thead>' + head + '</thead><tbody>' + rows.join('') + '</tbody></table></div></div>';
+document.getElementById('charts').innerHTML = block('Totales normales', hard) + block('Con as (as + carta)', soft) + block('Pares', pairs);
+
+const $ = id => document.getElementById(id);
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const calc = () => {
+  const st = Math.max(0, +$('stack').value || 0), g = Math.max(0, +$('goal').value || 0);
+  const need = g - st;
+  if (need <= 0) {
+    $('need').innerHTML = '<b>Ya llegaste a la meta.</b> Regresa a la apuesta mínima y cuida lo ganado.';
+    $('res').innerHTML = '';
+    return;
+  }
+  $('need').innerHTML = 'Te faltan <b>' + money(need) + '</b>.';
+  $('res').innerHTML = [1, 2, 3, 4].map(w => {
+    const bet = Math.ceil(Math.ceil(need / w) / 25) * 25;
+    const ok = bet <= st;
+    return '<div class="' + (w === 2 || w === 3 ? 'hot' : '') + '"><b>' + (ok ? money(bet) : 'no alcanza') + '</b><span>ganando ' + w + (w > 1 ? ' manos' : ' mano') + '</span></div>';
+  }).join('');
+};
+$('calc').addEventListener('input', calc);
+$('calc').addEventListener('submit', e => e.preventDefault());
+calc();
+}
+</script>
+</body>
+</html>
