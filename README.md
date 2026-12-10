@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/cover.png" alt="Casino Coach: an M5Stack M5Tough showing a green HIT verdict, next to the three taps (your card, your card, the dealer's card) and the six verdicts HIT, STAND, DOUBLE, SPLIT, BLACKJACK! and BUST" width="100%">
+</p>
+
 <h1 align="center">Casino Coach</h1>
 <p align="center"><em>A pocket blackjack coach for play-money casino nights, on the M5Stack M5Tough.</em></p>
 
@@ -113,6 +117,25 @@ table: the device and its three taps, a top view of a blackjack table, what to d
 and on the Tough for each verdict, a full example hand, what the dealer says, the prize plan
 with a bet calculator, and the full strategy chart. Download it and open it in a browser, or
 on a phone. The same guide in Spanish: [`docs/guide-es.html`](docs/guide-es.html).
+
+<p align="center">
+  <img src="docs/assets/guide-device.png" alt="The guide's opening: the Tough showing HIT, and the three taps that enter a hand" width="100%">
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/assets/guide-table.png" alt="A blackjack table seen from above, numbered: the dealer's face-up and hidden cards, the dealer, your two cards and your betting circle, next to the nine steps of a hand in order"></td>
+    <td width="50%" valign="top"><img src="docs/assets/guide-verdicts.png" alt="Six verdict cards, HIT, STAND, DOUBLE, SPLIT, BLACKJACK! and BUST, each with what to do at the table and what to tap on the Tough"></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/assets/guide-chart.png" alt="The basic-strategy chart the Tough carries: hard totals, soft hands and pairs against the dealer's card from 2 to ace, colored by hit, stand, double and split" width="100%">
+</p>
+
+The images are rendered from the HTML sources (the guide and
+[`docs/assets/cover.html`](docs/assets/cover.html)) with headless Chrome:
+`uv run --with playwright python scripts/render-images.py`.
 
 ## Limitations
 
